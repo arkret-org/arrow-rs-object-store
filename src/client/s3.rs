@@ -19,7 +19,7 @@
 use crate::multipart::PartId;
 use crate::path::Path;
 use crate::{ListResult, ObjectMeta, Result};
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize)]
@@ -68,7 +68,7 @@ pub struct ListPrefix {
 pub struct ListContents {
     pub key: String,
     pub size: u64,
-    pub last_modified: DateTime<Utc>,
+    pub last_modified: Timestamp,
     #[serde(rename = "ETag")]
     pub e_tag: Option<String>,
 }
